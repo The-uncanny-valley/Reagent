@@ -34,9 +34,18 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 
+    // work manager
+    implementation(libs.androidx.work.runtime.ktx)
+
     // hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+
+    implementation(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
+
+    // datastore
+    implementation(libs.androidx.datastore.preferences)
 
     implementation(project(":core:database"))
     implementation(project(":core:domain"))
