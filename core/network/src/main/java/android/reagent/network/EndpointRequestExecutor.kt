@@ -24,6 +24,7 @@ class EndpointRequestExecutor @Inject constructor(
     suspend fun execute(
         url: String,
         method: String,
+        readBody: Boolean = true
     ): EndpointTestResult = withContext(Dispatchers.IO) {
 
         val startedAt = System.currentTimeMillis()
@@ -42,9 +43,7 @@ class EndpointRequestExecutor @Inject constructor(
 
             client.newCall(request).execute().use { response ->
 
-                val duration =
-                    SystemClock.elapsedRealtime() - startElapsed
-
+                val duration = SystemClock.elapsedRealtime() - startElapsed
 
                 return@withContext EndpointTestResult.HttpResponse(
                     id = 0,
@@ -56,7 +55,7 @@ class EndpointRequestExecutor @Inject constructor(
                     statusMessage = response.message,
                     isSuccessful = response.isSuccessful,
                     finalUrl = response.request.url.toString(),
-                    body = response.body.string(),
+                    body = if (readBody) response.body.string() else null,
                     contentType =
                         response.body
                             .contentType()
