@@ -1,4 +1,105 @@
 package android.reagent.data.monitoring
 
-class MonitoringNotifier {
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import android.reagent.data.R
+import android.reagent.domain.model.MonitoringState
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class MonitoringNotifier @Inject constructor(
+    @ApplicationContext private val context: Context
+) {
+
+    private val notificationManager =
+        NotificationManagerCompat.from(context)
+
+    fun notifyStateChanged(
+        previous: MonitoringState,
+        current: MonitoringState
+    ) {
+        if (previous == current) return
+
+        when {
+            current == MonitoringState.WHITE_LIST_ACTIVE ->
+                notifyWhitelistActive()
+
+            previous == MonitoringState.WHITE_LIST_ACTIVE &&
+                    current == MonitoringState.UNRESTRICTED ->
+                notifyWhitelistInactive()
+        }
+    }
+
+    private fun notifyWhitelistActive() {
+        showNotification(
+            title = R.string.whitelist_active_title,
+            message = R.string.whitelist_active_message
+        )
+    }
+
+    private fun notifyWhitelistInactive() {
+        showNotification(
+            title = R.string.whitelist_inactive_title,
+            message = R.string.whitelist_inactive_message
+        )
+    }
+
+    private fun showNotification(title: Int, message: Int) {
+        createChannel()
+
+        if (!hasNotificationPermission()) return
+        if (!notificationManager.areNotificationsEnabled()) return
+
+        val notification = NotificationCompat.Builder(
+            context,
+            CHANNEL_ID
+        )
+            .setSmallIcon(R.drawable.ic_monitoring)
+            .setContentTitle(context.getString(title))
+            .setContentText(context.getString(message))
+            .setStyle(
+                NotificationCompat.BigTextStyle()
+                    .bigText(context.getString(message))
+            )
+            .setAutoCancel(true)
+            .build()
+
+        notificationManager.notify(NOTIFICATION_ID, notification)
+    }
+
+    private fun createChannel() {
+        val channel = NotificationChannel(
+            CHANNEL_ID,
+            context.getString(R.string.monitoring_channel_name),
+            NotificationManager.IMPORTANCE_DEFAULT
+        ).apply {
+            description = context.getString(
+                R.string.monitoring_channel_description
+            )
+        }
+
+        notificationManager.createNotificationChannel(channel)
+    }
+
+    private fun hasNotificationPermission(): Boolean {
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    private companion object {
+        const val CHANNEL_ID = "network_monitoring"
+        const val NOTIFICATION_ID = 1001
+    }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="monitoring_channel_name">Network monitoring</string>
+    <string name="monitoring_channel_description">Network restriction alerts</string>
+
+    <string name="whitelist_active_title">Whitelist restrictions detected</string>
+    <string name="whitelist_active_message">Google and Apple are unreachable. Your network may be operating in whitelist mode.</string>
+
+    <string name="whitelist_inactive_title">Network access restored</string>
+    <string name="whitelist_inactive_message">Google and Apple are reachable again.</string>
+</resources>

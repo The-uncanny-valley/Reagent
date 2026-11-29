@@ -14,19 +14,21 @@ class MonitoringWorker @AssistedInject constructor(
     @Assisted context: Context,
     @Assisted params: WorkerParameters,
     private val detectWhitelist: DetectWhitelistUseCase,
-    private val preferences: MonitoringPreferences
+    private val preferences: MonitoringPreferences,
+    private val notifier: MonitoringNotifier
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
         val current = detectWhitelist()
         val previous = preferences.updateState(current)
 
-        Log.d(TAG, "Previous network state: $previous")
-        Log.d(TAG, "Current network state: $current")
+        Log.d(TAG, "Previous confirmed state: $previous")
+        Log.d(TAG, "Current observed state: $current")
 
-        if (previous != current) {
-            Log.d(TAG, "Network state changed: $previous -> $current")
-        }
+        notifier.notifyStateChanged(
+            previous = previous,
+            current = current
+        )
 
         return Result.success()
     }

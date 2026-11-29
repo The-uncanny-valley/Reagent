@@ -30,14 +30,18 @@ class MonitoringPreferences @Inject constructor(
     suspend fun updateState(
         state: MonitoringState
     ): MonitoringState {
-        val previous = dataStore.edit { preferences ->
-            preferences[PREVIOUS_STATE_KEY] =
-                preferences[STATE_KEY] ?: MonitoringState.UNKNOWN.name
+        val preferences = dataStore.edit { preferences ->
+            val previous = parseState(preferences[CONFIRMED_STATE_KEY])
 
+            preferences[PREVIOUS_STATE_KEY] = previous.name
             preferences[STATE_KEY] = state.name
+
+            if (state.isConfirmed()) {
+                preferences[CONFIRMED_STATE_KEY] = state.name
+            }
         }
 
-        return parseState(previous[PREVIOUS_STATE_KEY])
+        return parseState(preferences[PREVIOUS_STATE_KEY])
     }
 
     private fun parseState(value: String?): MonitoringState =
@@ -48,5 +52,11 @@ class MonitoringPreferences @Inject constructor(
     private companion object {
         val STATE_KEY = stringPreferencesKey("monitoring_state")
         val PREVIOUS_STATE_KEY = stringPreferencesKey("previous_monitoring_state")
+        val CONFIRMED_STATE_KEY = stringPreferencesKey("confirmed_monitoring_state")
     }
+
+    private fun MonitoringState.isConfirmed(): Boolean =
+        this == MonitoringState.UNRESTRICTED ||
+                this == MonitoringState.WHITE_LIST_ACTIVE
 }
+
