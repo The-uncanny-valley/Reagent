@@ -8,11 +8,7 @@ plugins {
 
 android {
     namespace = "android.reagent.app"
-    compileSdk {
-        version = release(37) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "android.reagent.app"

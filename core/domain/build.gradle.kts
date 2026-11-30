@@ -4,11 +4,7 @@ plugins {
 
 android {
     namespace = "android.reagent.domain"
-    compileSdk {
-        version = release(37) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 29

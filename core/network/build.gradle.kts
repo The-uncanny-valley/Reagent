@@ -7,11 +7,7 @@ plugins {
 
 android {
     namespace = "android.reagent.network"
-    compileSdk {
-        version = release(37) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 29
