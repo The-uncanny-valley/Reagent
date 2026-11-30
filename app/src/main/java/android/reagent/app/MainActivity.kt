@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import android.reagent.designsystem.ReagentTheme
+import android.reagent.monitoring.navigation.MonitoringRoute
 import android.reagent.monitoring.permission.NotificationPermissionHandler
 import android.reagent.tester.EndpointTesterRoute
 import dagger.hilt.android.AndroidEntryPoint
@@ -18,7 +19,7 @@ class MainActivity : ComponentActivity() {
             NotificationPermissionHandler()
 
             ReagentTheme {
-                EndpointTesterRoute()
+                MonitoringRoute()
             }
         }
     }
