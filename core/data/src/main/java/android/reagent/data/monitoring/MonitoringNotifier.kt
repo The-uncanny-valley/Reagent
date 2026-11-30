@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.reagent.data.R
 import android.reagent.domain.model.MonitoringState
+import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -17,12 +18,13 @@ import javax.inject.Singleton
 
 @Singleton
 class MonitoringNotifier @Inject constructor(
-    @ApplicationContext private val context: Context
+    @param:ApplicationContext private val context: Context
 ) {
 
     private val notificationManager =
         NotificationManagerCompat.from(context)
 
+    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     fun notifyStateChanged(
         previous: MonitoringState,
         current: MonitoringState
@@ -39,6 +41,7 @@ class MonitoringNotifier @Inject constructor(
         }
     }
 
+    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     private fun notifyWhitelistActive() {
         showNotification(
             title = R.string.whitelist_active_title,
@@ -46,6 +49,7 @@ class MonitoringNotifier @Inject constructor(
         )
     }
 
+    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     private fun notifyWhitelistInactive() {
         showNotification(
             title = R.string.whitelist_inactive_title,
@@ -53,6 +57,7 @@ class MonitoringNotifier @Inject constructor(
         )
     }
 
+    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     private fun showNotification(title: Int, message: Int) {
         createChannel()
 
@@ -60,8 +65,7 @@ class MonitoringNotifier @Inject constructor(
         if (!notificationManager.areNotificationsEnabled()) return
 
         val notification = NotificationCompat.Builder(
-            context,
-            CHANNEL_ID
+            context, CHANNEL_ID
         )
             .setSmallIcon(R.drawable.ic_monitoring)
             .setContentTitle(context.getString(title))
@@ -91,11 +95,13 @@ class MonitoringNotifier @Inject constructor(
     }
 
     private fun hasNotificationPermission(): Boolean {
-        return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-                ContextCompat.checkSelfPermission(
-                    context,
-                    Manifest.permission.POST_NOTIFICATIONS
-                ) == PackageManager.PERMISSION_GRANTED
+        return (
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        )
     }
 
     private companion object {

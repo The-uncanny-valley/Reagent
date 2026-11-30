@@ -5,7 +5,12 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkInfo
 import androidx.work.WorkManager
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -40,6 +45,24 @@ class MonitoringSchedulerImpl @Inject constructor(
             request
         )
     }
+
+    override fun observeEnabled(): Flow<Boolean> =
+        workManager
+            .getWorkInfosForUniqueWorkFlow(PERIODIC_WORK_NAME)
+            .map { workInfos ->
+                workInfos.any() { !it.state.isFinished }
+            }
+            .distinctUntilChanged()
+
+    override fun observeRunning(): Flow<Boolean> =
+        combine(
+            workManager.getWorkInfosForUniqueWorkFlow(PERIODIC_WORK_NAME),
+            workManager.getWorkInfosForUniqueWorkFlow(IMMEDIATE_WORK_NAME)
+        ) { periodic, immediate ->
+            (periodic + immediate).any {
+                it.state == WorkInfo.State.RUNNING
+            }
+        }.distinctUntilChanged()
 
     private companion object {
         const val PERIODIC_WORK_NAME = "whitelist_monitoring"

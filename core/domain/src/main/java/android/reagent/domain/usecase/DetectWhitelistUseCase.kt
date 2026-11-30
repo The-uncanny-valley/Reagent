@@ -40,7 +40,7 @@ class DetectWhitelistUseCase(
         return when {
             reachable == 2 -> MonitoringState.UNRESTRICTED
             availableControls == 0 -> MonitoringState.UNAVAILABLE
-            connectionFailed && availableControls == 1 -> MonitoringState.WHITE_LIST_ACTIVE
+            connectionFailed && availableControls == 2 -> MonitoringState.WHITE_LIST_ACTIVE
             connectionFailed -> MonitoringState.WHITELIST_SUSPECTED
             else -> MonitoringState.UNKNOWN
         }
