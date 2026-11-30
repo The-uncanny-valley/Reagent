@@ -19,6 +19,6 @@ class MonitoringRepositoryImpl @Inject constructor(
             readBody = false
         )
 
-    override suspend fun observeStatus(): Flow<MonitoringStatus> =
+    override fun observeStatus(): Flow<MonitoringStatus> =
         preferences.status
 }

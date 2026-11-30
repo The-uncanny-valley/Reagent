@@ -8,5 +8,5 @@ interface MonitoringRepository {
 
     suspend fun probe(url: String): EndpointTestResult
 
-    suspend fun observeStatus(): Flow<MonitoringStatus>
+    fun observeStatus(): Flow<MonitoringStatus>
 }
