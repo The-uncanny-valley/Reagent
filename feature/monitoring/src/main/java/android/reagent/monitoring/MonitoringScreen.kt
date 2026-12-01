@@ -3,6 +3,7 @@ package android.reagent.monitoring
 import android.reagent.designsystem.Nero
 import android.reagent.designsystem.Platinum
 import android.reagent.designsystem.ReagentTheme
+import android.reagent.designsystem.SystemBarsStyle
 import android.reagent.domain.model.MonitoringState
 import android.reagent.monitoring.components.MonitoringStatusCard
 import android.reagent.monitoring.components.MonitoringSwitch
@@ -25,6 +26,10 @@ fun MonitoringScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    SystemBarsStyle(
+        darkIcons = false
+    )
+
     Column(
         modifier = modifier
             .fillMaxSize()

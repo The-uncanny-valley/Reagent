@@ -2,6 +2,7 @@ package android.reagent.tester
 
 import android.reagent.designsystem.Nero
 import android.reagent.designsystem.ReagentTheme
+import android.reagent.designsystem.SystemBarsStyle
 import android.reagent.tester.components.EndpointInputField
 import android.reagent.tester.components.EndpointTesterHeader
 import android.reagent.tester.components.RecentEndpointsRow
@@ -40,6 +41,10 @@ fun EndpointTesterScreen(
     onPasteFromClipboard: () -> Unit,
     onMonitoringClick: () -> Unit
 ) {
+    SystemBarsStyle(
+        darkIcons = false
+    )
+
     val recentEndpointListState = rememberLazyListState()
     val historyListState = rememberLazyListState()
 
