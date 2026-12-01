@@ -8,11 +8,15 @@
     <string name="monitoring_network_status_unavailable">Network unavailable</string>
     <string name="monitoring_network_status_unknown">Unknown</string>
 
-
     <string name="monitoring_network_last_checked">Last checked: %1$s</string>
+
+    <string name="monitoring_title"> Whitelist Monitoring</string>
 
     <string name="monitoring_background_monitoring">Background monitoring</string>
     <string name="monitoring_check_periodically">Check network restrictions periodically</string>
 
     <string name="monitoring_never">Never</string>
+
+    <string name="monitoring_checking">Checking…</string>
+    <string name="monitoring_check_now">Check now</string>
 </resources>

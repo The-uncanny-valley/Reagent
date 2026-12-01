@@ -8,11 +8,15 @@
     <string name="monitoring_network_status_unavailable">Нет сети</string>
     <string name="monitoring_network_status_unknown">Неизвестно</string>
 
-
     <string name="monitoring_network_last_checked">Последняя проверка: %1$s</string>
+
+    <string name="monitoring_title">Проверка белых списков</string>
 
     <string name="monitoring_background_monitoring">Монитринг в фоне</string>
     <string name="monitoring_check_periodically">Проверять ограничения периодически</string>
 
     <string name="monitoring_never">Никогда</string>
+
+    <string name="monitoring_checking">Проверка…</string>
+    <string name="monitoring_check_now">Проверить сейчас</string>
 </resources>
