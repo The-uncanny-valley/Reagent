@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Network Status -->
+    <string name="monitoring_network_status">Статус сети</string>
+    <string name="monitoring_network_status_unrestricted">Без ограничений</string>
+    <string name="monitoring_network_status_white_list_active">Действуют белые списки</string>
+    <string name="monitoring_network_status_white_list_suspected">Подозрение на белые списки</string>
+    <string name="monitoring_network_status_unavailable">Нет сети</string>
+    <string name="monitoring_network_status_unknown">Неизвестно</string>
+
+
+    <string name="monitoring_network_last_checked">Последняя проверка: %1$s</string>
+
+    <string name="monitoring_background_monitoring">Монитринг в фоне</string>
+    <string name="monitoring_check_periodically">Проверять ограничения периодически</string>
+
+    <string name="monitoring_never">Никогда</string>
+</resources>
