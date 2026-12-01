@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Network Status -->
+    <string name="monitoring_network_status">Network status</string>
+    <string name="monitoring_network_status_unrestricted">Unrestricted</string>
+    <string name="monitoring_network_status_white_list_active">Whitelist active</string>
+    <string name="monitoring_network_status_white_list_suspected">Whitelist suspected</string>
+    <string name="monitoring_network_status_unavailable">Network unavailable</string>
+    <string name="monitoring_network_status_unknown">Unknown</string>
+
+
+    <string name="monitoring_network_last_checked">Last checked: %1$s</string>
+
+    <string name="monitoring_background_monitoring">Background monitoring</string>
+    <string name="monitoring_check_periodically">Check network restrictions periodically</string>
+
+    <string name="monitoring_never">Never</string>
+</resources>

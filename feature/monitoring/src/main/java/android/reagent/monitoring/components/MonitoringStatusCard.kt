@@ -13,6 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import android.reagent.monitoring.R
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun MonitoringStatusCard(
@@ -26,13 +28,13 @@ fun MonitoringStatusCard(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = "Network status",
+                text = stringResource(R.string.monitoring_network_status),
                 style = MaterialTheme.typography.labelLarge,
                 color = Nero
             )
 
             Text(
-                text = state.displayName(),
+                text = stringResource(state.displayName()),
                 style = MaterialTheme.typography.headlineSmall,
                 color = Nero
             )
@@ -40,7 +42,11 @@ fun MonitoringStatusCard(
             HorizontalDivider()
 
             Text(
-                text = "Last checked: ${formatTimestamp(lastCheckedAt)}",
+                text = stringResource(
+                    R.string.monitoring_network_last_checked,
+                    formatTimestamp(lastCheckedAt) ?:
+                    R.string.monitoring_never
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = Nero
             )
@@ -48,7 +54,7 @@ fun MonitoringStatusCard(
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, backgroundColor = 0xFF000)
 @Composable
 private fun MonitoringStatusCard_Preview() {
     ReagentTheme {

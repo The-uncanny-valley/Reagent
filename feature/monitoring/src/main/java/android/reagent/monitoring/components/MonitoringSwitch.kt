@@ -2,6 +2,7 @@ package android.reagent.monitoring.components
 
 import android.reagent.designsystem.Platinum
 import android.reagent.designsystem.ReagentTheme
+import android.reagent.monitoring.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
@@ -32,7 +34,7 @@ fun MonitoringSwitch(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "Background monitoring",
+                text = stringResource(R.string.monitoring_background_monitoring),
                 style = MaterialTheme.typography.titleMedium,
                 color = Platinum
             )
@@ -40,7 +42,7 @@ fun MonitoringSwitch(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Check network restrictions periodically",
+                text = stringResource(R.string.monitoring_check_periodically),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Platinum
             )
@@ -54,7 +56,7 @@ fun MonitoringSwitch(
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, backgroundColor = 0xFF000)
 @Composable
 private fun MonitoringSwitch_Preview() {
     ReagentTheme {
