@@ -10,15 +10,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun MonitoringRoute(
-    modifier: Modifier = Modifier,
+    onBack: () -> Unit,
     viewModel: MonitoringViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     MonitoringScreen(
-        modifier = modifier,
         uiState = uiState,
         onMonitoringEnabledChange = viewModel::onMonitoringEnabledChange,
-        onCheckNowClicked = viewModel::onCheckNowClicked
+        onCheckNowClicked = viewModel::onCheckNowClicked,
+        onBack = onBack
     )
 }

@@ -1,8 +1,10 @@
 package android.reagent.data.monitoring
 
+import android.Manifest
 import android.content.Context
 import android.reagent.domain.usecase.DetectWhitelistUseCase
 import android.util.Log
+import androidx.annotation.RequiresPermission
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
@@ -18,6 +20,7 @@ class MonitoringWorker @AssistedInject constructor(
     private val notifier: MonitoringNotifier
 ) : CoroutineWorker(context, params) {
 
+    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     override suspend fun doWork(): Result {
         val current = detectWhitelist()
         val previous = preferences.updateState(current)

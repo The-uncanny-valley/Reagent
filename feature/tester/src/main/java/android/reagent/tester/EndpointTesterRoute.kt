@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun EndpointTesterRoute(
+    onMonitoringClick: () -> Unit,
     viewModel: EndpointTesterViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -27,7 +28,8 @@ fun EndpointTesterRoute(
             if (clipboardText != null) {
                 viewModel.updateUrl(clipboardText)
             }
-        }
+        },
+        onMonitoringClick = onMonitoringClick
     )
 }
 

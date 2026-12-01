@@ -37,7 +37,8 @@ fun EndpointTesterScreen(
     onRunRequest: () -> Unit,
     onRunRecentRequest: (String) -> Unit,
     onDeleteResult: (Long) -> Unit,
-    onPasteFromClipboard: () -> Unit
+    onPasteFromClipboard: () -> Unit,
+    onMonitoringClick: () -> Unit
 ) {
     val recentEndpointListState = rememberLazyListState()
     val historyListState = rememberLazyListState()
@@ -68,7 +69,9 @@ fun EndpointTesterScreen(
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            EndpointTesterHeader()
+            EndpointTesterHeader(
+                onMonitoringClick = onMonitoringClick
+            )
 
             Spacer(Modifier.height(18.dp))
 
@@ -169,7 +172,8 @@ fun EndpointTesterScreenPreview() {
             onRunRequest = {},
             onRunRecentRequest = {},
             onDeleteResult = {},
-            onPasteFromClipboard = {}
+            onPasteFromClipboard = {},
+            onMonitoringClick = {}
         )
     }
 }

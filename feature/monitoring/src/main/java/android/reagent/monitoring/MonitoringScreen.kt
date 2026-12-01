@@ -22,6 +22,7 @@ fun MonitoringScreen(
     uiState: MonitoringUiState,
     onMonitoringEnabledChange: (Boolean) -> Unit,
     onCheckNowClicked: () -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -98,7 +99,8 @@ private fun MonitoringScreen_Preview() {
                 isLoading = false
             ),
             onMonitoringEnabledChange = {},
-            onCheckNowClicked = {}
+            onCheckNowClicked = {},
+            onBack = {}
         )
     }
 }
@@ -115,7 +117,8 @@ private fun MonitoringScreenRestricted_Preview() {
                 isLoading = false
             ),
             onMonitoringEnabledChange = {},
-            onCheckNowClicked = {}
+            onCheckNowClicked = {},
+            onBack = {}
         )
     }
 }
@@ -131,7 +134,8 @@ private fun MonitoringScreenChecking_Preview() {
                 isLoading = false
             ),
             onMonitoringEnabledChange = {},
-            onCheckNowClicked = {}
+            onCheckNowClicked = {},
+            onBack = {}
         )
     }
 }

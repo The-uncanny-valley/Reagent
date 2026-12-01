@@ -64,6 +64,8 @@ dependencies {
     implementation(libs.androidx.hilt.work)
     ksp(libs.androidx.hilt.compiler) // HiltWorker integration, not the same as ksp(libs.hilt.compiler)
 
+    implementation(libs.androidx.navigation.compose)
+
     implementation(project(":core:network"))
     implementation(project(":core:domain"))
     implementation(project(":core:designsystem"))
