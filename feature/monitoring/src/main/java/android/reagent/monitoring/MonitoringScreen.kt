@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,13 +39,18 @@ fun MonitoringScreen(
             .verticalScroll(rememberScrollState())
             .systemBarsPadding()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Spacer(modifier = Modifier.height(8.dp))
+
         Text(
             text = stringResource(R.string.monitoring_title),
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.titleMedium,
             color = Platinum
         )
+
+        Spacer(modifier = Modifier.height(8.dp))
 
         MonitoringSwitch(
             checked = uiState.isMonitoringEnabled,
@@ -76,19 +82,27 @@ private fun CheckNowButton(
     Button(
         modifier = Modifier.fillMaxWidth(),
         onClick = onClick,
-        enabled = enabled && !isChecking
+        enabled = enabled && !isChecking,
+        colors = ButtonDefaults.buttonColors(
+            disabledContainerColor = MaterialTheme.colorScheme.primary,
+            disabledContentColor = MaterialTheme.colorScheme.onPrimary
+        )
     ) {
         if (isChecking) {
             CircularProgressIndicator(
                 modifier = Modifier.size(18.dp),
-                strokeWidth = 2.dp
+                strokeWidth = 2.dp,
+                color = MaterialTheme.colorScheme.onPrimary
             )
 
             Spacer(modifier = Modifier.width(8.dp))
         }
 
         Text(
-            text = if (isChecking) "Checking..." else "Check now"
+            text = stringResource(
+                if (isChecking) R.string.monitoring_checking
+                else R.string.monitoring_check_now
+            )
         )
     }
 }
