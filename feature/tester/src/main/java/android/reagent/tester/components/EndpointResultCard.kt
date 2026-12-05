@@ -78,9 +78,9 @@ fun ResponseBodyPreview(
                 max = 200.dp
             )
             .border(
-                1.dp,
-                Color.Gray,
-                RoundedCornerShape(8.dp)
+                width = 1.dp,
+                color = Color.Gray,
+                shape =RoundedCornerShape(8.dp)
             )
             .padding(12.dp)
     ) {

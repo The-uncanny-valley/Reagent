@@ -3,28 +3,19 @@ package android.reagent.tester
 import android.reagent.designsystem.Nero
 import android.reagent.designsystem.ReagentTheme
 import android.reagent.designsystem.SystemBarsStyle
-import android.reagent.tester.components.EndpointInputField
+import android.reagent.tester.components.EndpointRequestControls
+import android.reagent.tester.components.EndpointRequestHistory
 import android.reagent.tester.components.EndpointTesterHeader
-import android.reagent.tester.components.RecentEndpointsRow
-import android.reagent.tester.components.RunRequestButton
-import android.reagent.tester.components.SwipeToDeleteResultItem
+import android.reagent.tester.layout.EndpointTesterLayout
 import android.reagent.tester.model.EndpointResultUiModel
 import android.reagent.tester.state.EndpointTesterUiState
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -67,74 +58,40 @@ fun EndpointTesterScreen(
         modifier = Modifier.fillMaxSize(),
         color = Nero
     ) {
-        Column(
+        EndpointTesterLayout(
             modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
+                .safeDrawingPadding()
                 .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            EndpointTesterHeader(
-                onMonitoringClick = onMonitoringClick
-            )
-
-            Spacer(Modifier.height(18.dp))
-
-            Text(
-                text = "Test any endpoint and see the response."
-            )
-
-            Spacer(Modifier.height(24.dp))
-
-            EndpointInputField(
-                value = state.url,
-                onValueChange = onUrlChange,
-                onPasteFromClipboard = onPasteFromClipboard
-            )
-
-            Spacer(Modifier.height(18.dp))
-
-            RunRequestButton(
-                loading = state.isTesting,
-                onClick = {
-                    focusManager.clearFocus()
-                    keyboardController?.hide()
-                    onRunRequest()
-                }
-            )
-
-            Spacer(Modifier.height(20.dp))
-
-            RecentEndpointsRow(
-                listState = recentEndpointListState,
-                endpoints = state.recentEndpoints,
-                onRunRecentRequest = onRunRecentRequest
-            )
-
-            Spacer(Modifier.height(16.dp))
-
-            LazyColumn(
-                state = historyListState,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(
-                    items = state.history,
-                    key = { result ->
-                        result.id
-                    },
-                    contentType = {
-                        "endpoint_result"
+            header = {
+                EndpointTesterHeader(
+                    onMonitoringClick = onMonitoringClick
+                )
+            },
+            controls = {
+                EndpointRequestControls(
+                    url = state.url,
+                    isTesting = state.isTesting,
+                    recentEndpoints = state.recentEndpoints,
+                    recentEndpointListState = recentEndpointListState,
+                    onUrlChange = onUrlChange,
+                    onPasteFromClipboard = onPasteFromClipboard,
+                    onRunRecentRequest = onRunRecentRequest,
+                    onRunRequest = {
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                        onRunRequest()
                     }
-                ) { result ->
-                    SwipeToDeleteResultItem(
-                        result = result,
-                        onDelete = {
-                            onDeleteResult(result.id)
-                        }
-                    )
-                }
+                )
+            },
+            history = {
+                EndpointRequestHistory(
+                    history = state.history,
+                    listState = historyListState,
+                    onDeleteResult = onDeleteResult,
+                    modifier = Modifier.fillMaxSize()
+                )
             }
-        }
+        )
     }
 }
 

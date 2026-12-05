@@ -5,6 +5,7 @@ import android.reagent.designsystem.Platinum
 import android.reagent.designsystem.ReagentTheme
 import android.reagent.designsystem.SystemBarsStyle
 import android.reagent.domain.model.MonitoringState
+import android.reagent.monitoring.components.CheckNowButton
 import android.reagent.monitoring.components.MonitoringStatusCard
 import android.reagent.monitoring.components.MonitoringSwitch
 import android.reagent.monitoring.state.MonitoringUiState
@@ -69,40 +70,6 @@ fun MonitoringScreen(
             isChecking = uiState.isChecking,
             enabled = !uiState.isLoading,
             onClick = onCheckNowClicked
-        )
-    }
-}
-
-@Composable
-private fun CheckNowButton(
-    isChecking: Boolean,
-    enabled: Boolean,
-    onClick: () -> Unit
-) {
-    Button(
-        modifier = Modifier.fillMaxWidth(),
-        onClick = onClick,
-        enabled = enabled && !isChecking,
-        colors = ButtonDefaults.buttonColors(
-            disabledContainerColor = MaterialTheme.colorScheme.primary,
-            disabledContentColor = MaterialTheme.colorScheme.onPrimary
-        )
-    ) {
-        if (isChecking) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(18.dp),
-                strokeWidth = 2.dp,
-                color = MaterialTheme.colorScheme.onPrimary
-            )
-
-            Spacer(modifier = Modifier.width(8.dp))
-        }
-
-        Text(
-            text = stringResource(
-                if (isChecking) R.string.monitoring_checking
-                else R.string.monitoring_check_now
-            )
         )
     }
 }

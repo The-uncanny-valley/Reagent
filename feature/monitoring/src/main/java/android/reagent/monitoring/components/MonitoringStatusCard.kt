@@ -4,17 +4,24 @@ import android.reagent.designsystem.Nero
 import android.reagent.designsystem.Platinum
 import android.reagent.designsystem.ReagentTheme
 import android.reagent.domain.model.MonitoringState
+import android.reagent.monitoring.R
 import android.reagent.monitoring.mapper.displayName
 import android.reagent.monitoring.mapper.formatTimestamp
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import android.reagent.monitoring.R
-import androidx.compose.ui.res.stringResource
 
 @Composable
 fun MonitoringStatusCard(
@@ -28,14 +35,17 @@ fun MonitoringStatusCard(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = stringResource(R.string.monitoring_network_status),
+                text = stringResource(R.string.monitoring_network_status)
+                    .uppercase(),
                 style = MaterialTheme.typography.labelLarge,
                 color = Nero
             )
 
             Text(
                 text = stringResource(state.displayName()),
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineSmall.copy(
+                    fontWeight = FontWeight.Medium
+                ),
                 color = Nero
             )
 
