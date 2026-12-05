@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.reagent.data.R
 import android.reagent.domain.model.MonitoringState
+import android.util.Log
 import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -59,13 +60,21 @@ class MonitoringNotifier @Inject constructor(
 
     @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     private fun showNotification(title: Int, message: Int) {
+        if (!hasNotificationPermission()) {
+            Log.w(TAG, "Notification permission is not granted")
+            return
+        }
+
+        if (!notificationManager.areNotificationsEnabled()) {
+            Log.w(TAG, "Application notifications are disabled")
+            return
+        }
+
         createChannel()
 
-        if (!hasNotificationPermission()) return
-        if (!notificationManager.areNotificationsEnabled()) return
-
         val notification = NotificationCompat.Builder(
-            context, CHANNEL_ID
+            context,
+            CHANNEL_ID
         )
             .setSmallIcon(R.drawable.ic_monitoring)
             .setContentTitle(context.getString(title))
@@ -77,14 +86,19 @@ class MonitoringNotifier @Inject constructor(
             .setAutoCancel(true)
             .build()
 
-        notificationManager.notify(NOTIFICATION_ID, notification)
+        try {
+            notificationManager.notify(NOTIFICATION_ID, notification)
+            Log.d(TAG, "Notification submitted: ${context.getString(title)}")
+        } catch (exception: SecurityException) {
+            Log.e(TAG, "Unable to post notification", exception)
+        }
     }
 
     private fun createChannel() {
         val channel = NotificationChannel(
             CHANNEL_ID,
             context.getString(R.string.monitoring_channel_name),
-            NotificationManager.IMPORTANCE_DEFAULT
+            NotificationManager.IMPORTANCE_HIGH
         ).apply {
             description = context.getString(
                 R.string.monitoring_channel_description
@@ -94,17 +108,15 @@ class MonitoringNotifier @Inject constructor(
         notificationManager.createNotificationChannel(channel)
     }
 
-    private fun hasNotificationPermission(): Boolean {
-        return (
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.POST_NOTIFICATIONS
-            ) != PackageManager.PERMISSION_GRANTED
-        )
-    }
+    private fun hasNotificationPermission(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) == PackageManager.PERMISSION_GRANTED
 
     private companion object {
+        const val TAG = "MonitoringNotifier"
         const val CHANNEL_ID = "network_monitoring"
         const val NOTIFICATION_ID = 1001
     }
