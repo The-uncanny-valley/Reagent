@@ -51,12 +51,18 @@ class DetectWhitelistUseCase(
 
     private fun EndpointTestResult.isConnectionFailed(): Boolean =
         this is EndpointTestResult.Failure &&
-                errorType == RequestErrorType.CONNECTION_FAILED
+                errorType in RESTRICTION_COMPATIBLE_ERRORS
 
     private companion object {
         const val GOOGLE_URL = "https://google.com"
         const val APPLE_URL = "https://apple.com"
         const val DZEN_URL = "https://dzen.ru"
         const val RBC_URL = "https://rbc.ru"
+
+        val RESTRICTION_COMPATIBLE_ERRORS = setOf(
+            RequestErrorType.CONNECTION_FAILED,
+            RequestErrorType.CONNECT_TIMEOUT,
+            RequestErrorType.IO_ERROR
+        )
     }
 }
