@@ -4,7 +4,7 @@ import android.reagent.domain.model.EndpointTestResult
 import android.reagent.tester.model.EndpointResultUiModel
 
 data class EndpointTesterUiState(
-    val url: String = "",
+    val url: String = "https://",
     val history: List<EndpointResultUiModel> = emptyList(),
     val recentEndpoints: List<String> = emptyList(),
     val isTesting: Boolean = false,

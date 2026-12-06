@@ -28,9 +28,10 @@ fun EndpointTesterScreen(
     onUrlChange: (String) -> Unit,
     onRunRequest: () -> Unit,
     onRunRecentRequest: (String) -> Unit,
+    onDeleteAll: () -> Unit,
     onDeleteResult: (Long) -> Unit,
     onPasteFromClipboard: () -> Unit,
-    onMonitoringClick: () -> Unit
+    onMonitoring: () -> Unit
 ) {
     SystemBarsStyle(
         darkIcons = false
@@ -64,7 +65,8 @@ fun EndpointTesterScreen(
                 .padding(16.dp),
             header = {
                 EndpointTesterHeader(
-                    onMonitoringClick = onMonitoringClick
+                    onMonitoringClick = onMonitoring,
+                    onDeleteAllClick = onDeleteAll
                 )
             },
             controls = {
@@ -133,9 +135,10 @@ fun EndpointTesterScreenPreview() {
             onUrlChange = {},
             onRunRequest = {},
             onRunRecentRequest = {},
+            onDeleteAll = {},
             onDeleteResult = {},
             onPasteFromClipboard = {},
-            onMonitoringClick = {}
+            onMonitoring = {}
         )
     }
 }

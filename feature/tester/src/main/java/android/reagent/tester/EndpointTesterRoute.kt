@@ -21,6 +21,7 @@ fun EndpointTesterRoute(
         onUrlChange = viewModel::updateUrl,
         onRunRequest = viewModel::runTest,
         onRunRecentRequest = viewModel::runRecentEndpoint,
+        onDeleteAll = viewModel::deleteAll,
         onDeleteResult = viewModel::deleteResult,
         onPasteFromClipboard = {
             val clipboardText = readClipboardText(context)
@@ -29,7 +30,7 @@ fun EndpointTesterRoute(
                 viewModel.updateUrl(clipboardText)
             }
         },
-        onMonitoringClick = onMonitoringClick
+        onMonitoring = onMonitoringClick
     )
 }
 

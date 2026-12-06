@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="endpoint_tester_title">Endpoint Tester</string>
+    <string name="endpoint_tester_description">Протестируйте любой ендпоинт.</string>
+    <string name="open_monitoring">Мониторинг сети</string>
+    <string name="paste_from_clipboard">Вставить из буфера обмена</string>
+</resources>

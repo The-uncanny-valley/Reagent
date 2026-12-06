@@ -1,6 +1,5 @@
-package android.reagent.tester.components
+package android.reagent.tester.components.buttons
 
-import android.reagent.data.R
 import android.reagent.designsystem.Nero
 import android.reagent.designsystem.NeonYellow
 import android.reagent.designsystem.ReagentTheme

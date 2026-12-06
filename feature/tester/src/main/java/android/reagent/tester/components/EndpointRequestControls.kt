@@ -1,5 +1,8 @@
 package android.reagent.tester.components
 
+import android.reagent.designsystem.ReagentTheme
+import android.reagent.tester.R
+import android.reagent.tester.components.buttons.RunRequestButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,6 +12,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -28,7 +33,7 @@ internal fun EndpointRequestControls(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Test any endpoint and see the response."
+            text = stringResource(R.string.endpoint_tester_description)
         )
 
         Spacer(Modifier.height(24.dp))
@@ -48,10 +53,29 @@ internal fun EndpointRequestControls(
 
         Spacer(Modifier.height(20.dp))
 
-        RecentEndpointsRow(
-            listState = recentEndpointListState,
-            endpoints = recentEndpoints,
-            onRunRecentRequest = onRunRecentRequest
+        if (!recentEndpoints.isEmpty()) {
+            RecentEndpointsRow(
+                listState = recentEndpointListState,
+                endpoints = recentEndpoints,
+                onRunRecentRequest = onRunRecentRequest
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+internal fun EndpointRequestControls_Preview() {
+    ReagentTheme {
+        EndpointRequestControls(
+            url = "",
+            isTesting = false,
+            recentEndpoints = listOf(),
+            recentEndpointListState = LazyListState(),
+            onUrlChange = {},
+            onPasteFromClipboard = {},
+            onRunRequest = {},
+            onRunRecentRequest = {}
         )
     }
 }
