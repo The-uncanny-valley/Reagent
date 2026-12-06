@@ -16,14 +16,15 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="480"
-    android:viewportHeight="480">
-  <group android:scaleX="0.33"
-      android:scaleY="0.33"
-      android:translateX="160.8"
-      android:translateY="160.8">
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+  <group android:scaleX="0.57"
+      android:scaleY="0.57"
+      android:translateX="51.6"
+      android:translateY="51.6">
     <path
-        android:pathData="M320,0v240a160,160 0,1 0,-320 0v240h160V240a160,160 0,1 0,320 0V0H320Z"
-        android:fillColor="#DCFC73"/>
+        android:pathData="M48,195L49,45H120C134.67,44.85 148.96,49.67 160.55,58.67C172.14,67.68 180.34,80.34 183.81,94.59C187.29,108.85 181.78,128.29 176,136.5C169.99,145.04 161.09,152.38 148,159L176,195H125L100,160V195H48ZM100,95H145C145,100.97 142.63,106.69 138.41,110.91C134.19,115.13 128.47,117.5 122.5,117.5C116.53,117.5 110.81,115.13 106.59,110.91C102.37,106.69 100,100.97 100,95Z"
+        android:fillColor="#DDFD79"
+        android:fillType="evenOdd"/>
   </group>
 </vector>
