@@ -62,7 +62,11 @@ class DetectWhitelistUseCase(
         val RESTRICTION_COMPATIBLE_ERRORS = setOf(
             RequestErrorType.CONNECTION_FAILED,
             RequestErrorType.CONNECT_TIMEOUT,
-            RequestErrorType.IO_ERROR
+            RequestErrorType.IO_ERROR,
+            RequestErrorType.CONNECTION_RESET,
+            RequestErrorType.READ_TIMEOUT,
+            RequestErrorType.TLS_HANDSHAKE_FAILED,
+            RequestErrorType.CONNECTION_REFUSED
         )
     }
 }
