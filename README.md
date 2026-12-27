@@ -31,14 +31,14 @@ and maintain a local history of previous tests.
       <img
         width="280"
         alt="reagent_1"
-        src="https://github.com/user-attachments/assets/367dd29d-b6c1-4a37-bcaa-0a786b202675"
+        src="./assets/screenshot_tester.jpg"
       />
     </td>
     <td>
       <img
         width="280"
         alt="reagent_2"
-        src="https://github.com/user-attachments/assets/6cd25bf0-2893-4288-95d1-93a1fb2208cf"
+        src="./assets/screenshot_monitor.jpg"
       />
     </td>
   </tr>
