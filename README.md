@@ -1,12 +1,15 @@
 # Reagent
 
-Reagent is a native Android application built with Kotlin and Jetpack Compose for monitoring internet censorship and testing endpoint accessibility.
+<img align="left" src="./assets/animated-r.svg" alt="Reagent logo" width="137"/>
+
+Reagent is a native Android application for monitoring internet censorship and testing endpoint accessibility.
 
 The app automatically monitors whitelist-based internet restrictions, which are periodically imposed on Russian mobile networks, and notifies users when
 restrictions are detected or lifted.
 
 Reagent also allows users to manually test HTTP endpoints, inspect responses,
 and maintain a local history of previous tests.
+<br clear="all"/>
 
 ## Features
 
@@ -43,7 +46,3 @@ and maintain a local history of previous tests.
     </td>
   </tr>
 </table>
-
-
-
-
