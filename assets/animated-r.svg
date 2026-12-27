@@ -1,0 +1,39 @@
+
+<svg width="137" height="150" viewBox="0 0 137 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+        <mask id="eye-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="137" height="150">
+
+            <rect width="137" height="150" fill="white"></rect>
+
+            <g>
+                <!-- Looking left and right -->
+                <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-8 0;-8 0;8 0;8 0;0 0;0 0" keyTimes="0;0.20;0.25;0.42;0.47;0.68;0.74;1" dur="7s" repeatCount="indefinite"></animateTransform>
+
+                <g transform="translate(74.5 50.0034)">
+                    <g>
+                        <!-- Squinting and blinking -->
+                        <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 0.6;1 0.6;1 1;1 1;1 0.06;1 1;1 1" keyTimes="0;0.20;0.25;0.68;0.74;0.78;0.80;0.82;1" dur="7s" repeatCount="indefinite"></animateTransform>
+
+                        <path d="M-22.5 0 H22.5
+                               A22.5 22.5 0 0 1 -22.5 0 Z" fill="black"></path>
+                    </g>
+                </g>
+            </g>
+        </mask>
+    </defs>
+
+    <!-- Original letter -->
+    <path d="M0 150.003
+           L1 0.00339299
+           H72
+           C86.673 -0.146483 100.965 4.67286 112.551 13.6774
+           C124.137 22.682 132.336 35.342 135.813 49.5979
+           C139.29 63.8537 133.78 83.2904 128 91.5034
+           C121.993 100.038 113.094 107.381 100 114.003
+           L128 150.003
+           H77
+           L52 115.003
+           V150.003
+           H0 Z" fill="#DDFD79" mask="url(#eye-mask)"></path>
+</svg>
