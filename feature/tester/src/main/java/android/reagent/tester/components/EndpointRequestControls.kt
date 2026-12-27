@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
@@ -20,12 +21,9 @@ import androidx.compose.ui.unit.dp
 internal fun EndpointRequestControls(
     url: String,
     isTesting: Boolean,
-    recentEndpoints: List<String>,
-    recentEndpointListState: LazyListState,
     onUrlChange: (String) -> Unit,
     onPasteFromClipboard: () -> Unit,
     onRunRequest: () -> Unit,
-    onRunRecentRequest: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -33,7 +31,8 @@ internal fun EndpointRequestControls(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = stringResource(R.string.endpoint_tester_description)
+            text = stringResource(R.string.endpoint_tester_description),
+            textAlign = TextAlign.Center
         )
 
         Spacer(Modifier.height(24.dp))
@@ -50,16 +49,6 @@ internal fun EndpointRequestControls(
             loading = isTesting,
             onClick = onRunRequest
         )
-
-        Spacer(Modifier.height(20.dp))
-
-        if (!recentEndpoints.isEmpty()) {
-            RecentEndpointsRow(
-                listState = recentEndpointListState,
-                endpoints = recentEndpoints,
-                onRunRecentRequest = onRunRecentRequest
-            )
-        }
     }
 }
 
@@ -70,12 +59,9 @@ internal fun EndpointRequestControls_Preview() {
         EndpointRequestControls(
             url = "",
             isTesting = false,
-            recentEndpoints = listOf(),
-            recentEndpointListState = LazyListState(),
             onUrlChange = {},
             onPasteFromClipboard = {},
-            onRunRequest = {},
-            onRunRecentRequest = {}
+            onRunRequest = {}
         )
     }
 }

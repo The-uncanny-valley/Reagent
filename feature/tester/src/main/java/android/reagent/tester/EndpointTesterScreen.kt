@@ -6,12 +6,13 @@ import android.reagent.designsystem.SystemBarsStyle
 import android.reagent.tester.components.EndpointRequestControls
 import android.reagent.tester.components.EndpointRequestHistory
 import android.reagent.tester.components.EndpointTesterHeader
+import android.reagent.tester.components.RecentRequests
 import android.reagent.tester.layout.EndpointTesterLayout
 import android.reagent.tester.model.EndpointResultUiModel
 import android.reagent.tester.state.EndpointTesterUiState
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -21,6 +22,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+
+private val TesterPadding = 16.dp
 
 @Composable
 fun EndpointTesterScreen(
@@ -33,9 +36,7 @@ fun EndpointTesterScreen(
     onPasteFromClipboard: () -> Unit,
     onMonitoring: () -> Unit
 ) {
-    SystemBarsStyle(
-        darkIcons = false
-    )
+    SystemBarsStyle(darkIcons = false)
 
     val recentEndpointListState = rememberLazyListState()
     val historyListState = rememberLazyListState()
@@ -60,29 +61,34 @@ fun EndpointTesterScreen(
         color = Nero
     ) {
         EndpointTesterLayout(
-            modifier = Modifier
-                .safeDrawingPadding()
-                .padding(16.dp),
+            modifier = Modifier.statusBarsPadding().padding(top = TesterPadding),
             header = {
                 EndpointTesterHeader(
                     onMonitoringClick = onMonitoring,
-                    onDeleteAllClick = onDeleteAll
+                    onDeleteAllClick = onDeleteAll,
+                    modifier = Modifier.padding(horizontal = TesterPadding)
                 )
             },
             controls = {
                 EndpointRequestControls(
                     url = state.url,
                     isTesting = state.isTesting,
-                    recentEndpoints = state.recentEndpoints,
-                    recentEndpointListState = recentEndpointListState,
                     onUrlChange = onUrlChange,
                     onPasteFromClipboard = onPasteFromClipboard,
-                    onRunRecentRequest = onRunRecentRequest,
                     onRunRequest = {
                         focusManager.clearFocus()
                         keyboardController?.hide()
                         onRunRequest()
-                    }
+                    },
+                    modifier = Modifier.padding(horizontal = TesterPadding)
+                )
+            },
+            recents = {
+                RecentRequests(
+                    recentEndpoints = state.recentEndpoints,
+                    recentEndpointListState = recentEndpointListState,
+                    onRunRecentRequest = onRunRecentRequest,
+                    modifier = Modifier.padding(start = TesterPadding)
                 )
             },
             history = {
@@ -90,7 +96,9 @@ fun EndpointTesterScreen(
                     history = state.history,
                     listState = historyListState,
                     onDeleteResult = onDeleteResult,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = TesterPadding)
                 )
             }
         )

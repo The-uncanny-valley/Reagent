@@ -12,25 +12,27 @@ private val TwoPaneMinWidth = 840.dp
 internal fun EndpointTesterLayout(
     header: @Composable () -> Unit,
     controls: @Composable () -> Unit,
+    recents: @Composable () -> Unit,
     history: @Composable () -> Unit,
     modifier: Modifier = Modifier
 ) {
     BoxWithConstraints(
         modifier = modifier.fillMaxSize()
     ) {
-        val useTwoPaneLayout =
-            maxWidth >= TwoPaneMinWidth && maxWidth > maxHeight
+        val useTwoPaneLayout = maxWidth >= TwoPaneMinWidth && maxWidth > maxHeight
 
         if (useTwoPaneLayout) {
             EndpointTesterLandscapeLayout(
                 header = header,
                 controls = controls,
+                recents = recents,
                 history = history
             )
         } else {
             EndpointTesterPortraitLayout(
                 header = header,
                 controls = controls,
+                recents = recents,
                 history = history
             )
         }

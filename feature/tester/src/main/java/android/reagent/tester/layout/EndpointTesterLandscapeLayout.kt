@@ -4,9 +4,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -15,12 +17,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 private val ControlsWidth = 360.dp
-private val PaneSpacing = 24.dp
 
 @Composable
 internal fun EndpointTesterLandscapeLayout(
     header: @Composable () -> Unit,
     controls: @Composable () -> Unit,
+    recents: @Composable () -> Unit,
     history: @Composable () -> Unit
 ) {
     Column(
@@ -32,8 +34,7 @@ internal fun EndpointTesterLandscapeLayout(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(PaneSpacing)
+                .weight(1f)
         ) {
             Box(
                 modifier = Modifier
@@ -41,7 +42,13 @@ internal fun EndpointTesterLandscapeLayout(
                     .fillMaxHeight()
                     .verticalScroll(rememberScrollState())
             ) {
-                controls()
+                Column() {
+                    controls()
+
+                    Spacer(modifier = Modifier.height(18.dp))
+
+                    recents()
+                }
             }
 
             Box(

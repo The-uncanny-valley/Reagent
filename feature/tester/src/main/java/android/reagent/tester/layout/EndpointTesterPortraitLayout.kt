@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 internal fun EndpointTesterPortraitLayout(
     header: @Composable () -> Unit,
     controls: @Composable () -> Unit,
+    recents: @Composable () -> Unit,
     history: @Composable () -> Unit
 ) {
     Column(
@@ -24,6 +25,8 @@ internal fun EndpointTesterPortraitLayout(
         header()
 
         controls()
+
+        recents()
 
         Box(
             modifier = Modifier
